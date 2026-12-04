@@ -1,0 +1,13 @@
+{
+  "answer_mode": "NOT_FOUND",
+  "answer_text": "知识库中没有找到可依据的现行文件。",
+  "citations": [],
+  "superseded_notice": null,
+  "redirect": {
+    "dept": "总裁办（归口口径【待核】）",
+    "contact": "归口入口【待核】"
+  },
+  "confidence": 0,
+  "request_id": "MG01-20261204-9f56997c",
+  "not_found_reason": "EMPTY"
+}

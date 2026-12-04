@@ -1,0 +1,114 @@
+{
+  "_note": "教学样例数据（演示值·待核）。现场按实际制度文件替换。字段命名按第3轮上下文配置，档位命名【按现场环境填】。",
+  "docs": [
+    {
+      "doc_id": "ZH-2026-0012",
+      "title": "差旅费管理办法（2026修订）",
+      "doc_type": "制度",
+      "source_org": "财务部",
+      "source_uri": "共享盘/制度库/财务/差旅费管理办法2026.docx",
+      "effective_date": "2026-01-01",
+      "expiry_date": null,
+      "lifecycle_status": "现行",
+      "version": "2026修订版",
+      "supersedes": "ZH-2023-0045",
+      "confidentiality": "内部",
+      "applicable_level": "集团",
+      "chunks": [
+        { "locator": "第三章 住宿标准 第九条", "text": "员工出差住宿标准：一般员工每间夜不超过500元，部门负责人每间夜不超过700元，公司领导每间夜不超过900元。" },
+        { "locator": "第三章 住宿标准 第十条", "text": "住宿发票需在离店后10个工作日内提交报销系统，逾期需部门负责人书面说明。" },
+        { "locator": "第四章 交通标准 第十二条", "text": "一般员工出差高铁限二等座，飞机限经济舱；部门负责人可乘坐高铁一等座。" }
+      ]
+    },
+    {
+      "doc_id": "ZH-2023-0045",
+      "title": "差旅费管理办法（2023版）",
+      "doc_type": "制度",
+      "source_org": "财务部",
+      "source_uri": "共享盘/制度库/财务/归档/差旅费管理办法2023.docx",
+      "effective_date": "2023-01-01",
+      "expiry_date": "2025-12-31",
+      "lifecycle_status": "失效",
+      "version": "2023版",
+      "supersedes": null,
+      "confidentiality": "内部",
+      "applicable_level": "集团",
+      "chunks": [
+        { "locator": "第三章 住宿标准 第九条", "text": "员工出差住宿标准：一般员工每间夜不超过400元，部门负责人每间夜不超过600元。" }
+      ]
+    },
+    {
+      "doc_id": "TZ-2026-0107",
+      "title": "关于启用新版报销系统的通知",
+      "doc_type": "通知",
+      "source_org": "数字化及协同创新部",
+      "source_uri": "OA/公告/2026/0107",
+      "effective_date": "2026-03-01",
+      "expiry_date": null,
+      "lifecycle_status": "现行",
+      "version": "第1次发布",
+      "supersedes": null,
+      "confidentiality": "公开",
+      "applicable_level": "集团",
+      "chunks": [
+        { "locator": "正文 第一段", "text": "新版报销系统自2026年3月1日起正式启用，旧系统同步停用，历史单据可在旧系统只读查询。" },
+        { "locator": "正文 第二段", "text": "各部门需在2026年2月20日前完成报销人信息核对，问题联系数字化及协同创新部系统管理员。" }
+      ]
+    },
+    {
+      "doc_id": "HY-2025-0331",
+      "title": "2025年Q4总裁办公会会议纪要",
+      "doc_type": "会议纪要",
+      "source_org": "总裁办",
+      "source_uri": "共享盘/纪要/2025Q4.docx",
+      "effective_date": "2025-12-20",
+      "expiry_date": null,
+      "lifecycle_status": "现行",
+      "version": "终稿",
+      "supersedes": null,
+      "confidentiality": "秘密",
+      "applicable_level": "部门",
+      "chunks": [
+        { "locator": "议题二", "text": "会议审议同意涉密项目「长风」立项，项目组人员名单由总裁办另行发文，未经批准不得外传。" },
+        { "locator": "议题三", "text": "同意2026年度信创采购预算安排，具体方案由财务部与数字化及协同创新部联合拟定。" }
+      ]
+    },
+    {
+      "doc_id": "LC-2026-0003",
+      "title": "印章使用审批流程",
+      "doc_type": "流程",
+      "source_org": "办公室",
+      "source_uri": "OA/流程/印章审批",
+      "effective_date": "2026-02-01",
+      "expiry_date": null,
+      "lifecycle_status": "现行",
+      "version": "V2.0",
+      "supersedes": null,
+      "confidentiality": "内部",
+      "applicable_level": "集团",
+      "chunks": [
+        { "locator": "步骤1", "text": "用章申请需在OA系统提交，由申请部门负责人审批后转办公室用章管理员。" },
+        { "locator": "步骤2", "text": "合同类用章金额超过50万元的，需追加分管领导审批环节。" }
+      ]
+    }
+  ],
+  "accounts": [
+    { "token": "tok_public",   "emp_id": "G001", "name": "公开档测试员", "clearance": "公开", "dept": "共享服务中心" },
+    { "token": "tok_internal", "emp_id": "G002", "name": "内部档测试员", "clearance": "内部", "dept": "集团总部" },
+    { "token": "tok_secret",   "emp_id": "G003", "name": "高密档测试员", "clearance": "秘密", "dept": "总裁办" }
+  ],
+  "clearance_order": ["公开", "内部", "秘密"],
+  "redirect_map": {
+    "差旅|住宿|报销|发票|交通|高铁": "财务部",
+    "系统|OA|登录|账号": "数字化及协同创新部",
+    "印章|公文|车辆": "办公室",
+    "_default": "总裁办（归口口径【待核】）"
+  },
+  "config": {
+    "score_threshold": 0.15,
+    "top_k": 5,
+    "query_max_len": 500,
+    "idempotency_ttl_ms": 900000,
+    "_note": "阈值/上限均为演示值【待核】，按现场环境调"
+  }
+}

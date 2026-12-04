@@ -1,0 +1,50 @@
+{
+  "request_id": "MG01-20261204-a05e1fae",
+  "query_digest": "6bad1e89",
+  "visible_scope_hash": "705f1b66",
+  "state": "NOT_FOUND",
+  "cursor": "P4",
+  "stages": {
+    "P1": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-3cb9e83b",
+      "items": [
+        "emp:G002",
+        "scope:705f1b66"
+      ],
+      "next": "P2"
+    },
+    "P2": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-51ab0cc0",
+      "items": [
+        "n:0"
+      ],
+      "artifact_ref": "C:\\Users\\95892\\WorkBuddy\\spaces\\2026_12_04_14-07-38\\mg01-demo\\state\\artifacts\\MG01-20261204-a05e1fae_p2.json",
+      "next": "P3"
+    },
+    "P3": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-16913fa1",
+      "items": [
+        "mode:NOT_FOUND(no-chunks)"
+      ]
+    },
+    "P4": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-e3ddaf61",
+      "items": [
+        "mode:NOT_FOUND"
+      ]
+    }
+  },
+  "attempt": 1,
+  "last_error": null,
+  "result_ref": "state/MG01-20261204-a05e1fae.json",
+  "idem_key": "eval-a3",
+  "_t0": 1796367247331
+}

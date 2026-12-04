@@ -1,0 +1,30 @@
+{
+  "answer_mode": "ANSWERED",
+  "answer_text": "用章申请需在OA系统提交，由申请部门负责人审批后转办公室用章管理员。 [1]\n合同类用章金额超过50万元的，需追加分管领导审批环节。 [2]",
+  "citations": [
+    {
+      "n": 1,
+      "doc_id": "LC-2026-0003",
+      "title": "印章使用审批流程",
+      "locator": "步骤1",
+      "effective_date": "2026-02-01",
+      "version": "V2.0",
+      "dept": "办公室",
+      "quote": "用章申请需在OA系统提交，由申请部门负责人审批后转办公室用章管理员。"
+    },
+    {
+      "n": 2,
+      "doc_id": "LC-2026-0003",
+      "title": "印章使用审批流程",
+      "locator": "步骤2",
+      "effective_date": "2026-02-01",
+      "version": "V2.0",
+      "dept": "办公室",
+      "quote": "合同类用章金额超过50万元的，需追加分管领导审批环节。"
+    }
+  ],
+  "superseded_notice": null,
+  "redirect": null,
+  "confidence": 0.5,
+  "request_id": "MG01-20261204-693e2f8e"
+}

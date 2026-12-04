@@ -1,0 +1,2 @@
+{"schema_ver":1,"project":"MG-01","request_id":"MG01-20261204-39ed35b3","stage":"P1","stage_status":"FAILED","completed_items":["auth:AUTH_INVALID"],"idem_key":"eval-b3","artifact_ref":null,"ts":"2026-12-04 14:54:08","next_expected":null}
+{"schema_ver":1,"project":"MG-01","request_id":"MG01-20261204-39ed35b3","stage":"P4","stage_status":"DONE","completed_items":["mode:ABORTED"],"idem_key":"eval-b3","artifact_ref":null,"ts":"2026-12-04 14:54:08","next_expected":null}

@@ -1,0 +1,52 @@
+{
+  "request_id": "MG01-20261204-596db06d",
+  "query_digest": "6bad1e89",
+  "visible_scope_hash": "705f1b66",
+  "state": "ANSWERED",
+  "cursor": "P4",
+  "stages": {
+    "P1": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:06",
+      "checkpoint": "cp-602b2e17",
+      "items": [
+        "emp:G002",
+        "scope:705f1b66"
+      ],
+      "next": "P2"
+    },
+    "P2": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-2c2363b3",
+      "items": [
+        "n:1"
+      ],
+      "artifact_ref": "C:\\Users\\95892\\WorkBuddy\\spaces\\2026_12_04_14-07-38\\mg01-demo\\state\\artifacts\\MG01-20261204-596db06d_p2.json",
+      "next": "P3"
+    },
+    "P3": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-35f923ca",
+      "items": [
+        "cites:1",
+        "failed:0"
+      ],
+      "next": "P4out"
+    },
+    "P4": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:07",
+      "checkpoint": "cp-46b65724",
+      "items": [
+        "mode:ANSWERED"
+      ]
+    }
+  },
+  "attempt": 1,
+  "last_error": null,
+  "result_ref": "state/MG01-20261204-596db06d.json",
+  "idem_key": "eval-a1",
+  "_t0": 1796367246860
+}

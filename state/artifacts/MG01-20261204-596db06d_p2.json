@@ -1,0 +1,19 @@
+{
+  "status": "OK",
+  "chunks": [
+    {
+      "doc_id": "ZH-2026-0012",
+      "title": "差旅费管理办法（2026修订）",
+      "locator": "第三章 住宿标准 第九条",
+      "text": "员工出差住宿标准：一般员工每间夜不超过500元，部门负责人每间夜不超过700元，公司领导每间夜不超过900元。",
+      "effective_date": "2026-01-01",
+      "version": "2026修订版",
+      "lifecycle_status": "现行",
+      "dept": "财务部",
+      "score": 0.625
+    }
+  ],
+  "visible_scope_hash": "705f1b66",
+  "request_id": "MG01-20261204-596db06d",
+  "adjusted": false
+}

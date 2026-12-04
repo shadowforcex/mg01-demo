@@ -1,0 +1,52 @@
+{
+  "request_id": "MG01-20261204-693e2f8e",
+  "query_digest": "a83b47f2",
+  "visible_scope_hash": "705f1b66",
+  "state": "ANSWERED",
+  "cursor": "P4",
+  "stages": {
+    "P1": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:53:59",
+      "checkpoint": "cp-426bb127",
+      "items": [
+        "emp:G002",
+        "scope:705f1b66"
+      ],
+      "next": "P2"
+    },
+    "P2": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:53:59",
+      "checkpoint": "cp-efb25499",
+      "items": [
+        "n:2"
+      ],
+      "artifact_ref": "C:\\Users\\95892\\WorkBuddy\\spaces\\2026_12_04_14-07-38\\mg01-demo\\state\\artifacts\\MG01-20261204-693e2f8e_p2.json",
+      "next": "P3"
+    },
+    "P3": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:53:59",
+      "checkpoint": "cp-1656609e",
+      "items": [
+        "cites:2",
+        "failed:0"
+      ],
+      "next": "P4out"
+    },
+    "P4": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:53:59",
+      "checkpoint": "cp-749b8498",
+      "items": [
+        "mode:ANSWERED"
+      ]
+    }
+  },
+  "attempt": 2,
+  "last_error": null,
+  "result_ref": "state/MG01-20261204-693e2f8e.json",
+  "idem_key": "smoke-crash3",
+  "_t0": 1796367238219
+}

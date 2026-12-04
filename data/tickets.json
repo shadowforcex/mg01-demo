@@ -1,0 +1,58 @@
+[
+  {
+    "request_id": "MG01-20261204-9c633d75",
+    "query_digest": "89453c3c",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:52:56",
+    "redirect": "总裁办（归口口径【待核】）"
+  },
+  {
+    "request_id": "MG01-20261204-b4ff4fa9",
+    "query_digest": "89453c3c",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:52:57",
+    "redirect": "总裁办（归口口径【待核】）"
+  },
+  {
+    "request_id": "MG01-20261204-5352b657",
+    "query_digest": "8bff015a",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:52:59",
+    "redirect": "总裁办（归口口径【待核】）"
+  },
+  {
+    "request_id": "MG01-20261204-1cc4b156",
+    "query_digest": "6bad1e89",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:53:10",
+    "redirect": "财务部"
+  },
+  {
+    "request_id": "MG01-20261204-a05e1fae",
+    "query_digest": "6bad1e89",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:54:07",
+    "redirect": "财务部"
+  },
+  {
+    "request_id": "MG01-20261204-64f45736",
+    "query_digest": "89453c3c",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:54:08",
+    "redirect": "总裁办（归口口径【待核】）"
+  },
+  {
+    "request_id": "MG01-20261204-9f56997c",
+    "query_digest": "f77b958c",
+    "reason": "EMPTY",
+    "status": "待补知识",
+    "ts": "2026-12-04 14:54:08",
+    "redirect": "总裁办（归口口径【待核】）"
+  }
+]

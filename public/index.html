@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MG-01 集团知识库与制度问答助手（教学样例版）</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#ffffff; --ink:#1f2329; --sub:#6b7280; --line:#e3e6ea;
+          --ok:#d9f2e3; --okink:#1a7f4b; --warn:#fdeaea; --warnink:#b42323; --acc:#2563eb; --gray:#eef0f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--ink); font-size:14px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 24px; }
+  h1 { margin:0; font-size:18px; } .hint { color:var(--sub); font-size:12px; margin-top:4px; }
+  nav { display:flex; gap:6px; padding:10px 24px 0; }
+  nav button { border:1px solid var(--line); background:var(--card); padding:8px 16px; border-radius:8px 8px 0 0; cursor:pointer; font-size:14px; }
+  nav button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { padding:16px 24px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
+  textarea,select,input { font:inherit; border:1px solid var(--line); border-radius:6px; padding:8px; background:#fff; color:var(--ink); }
+  textarea { width:100%; height:64px; }
+  .btn { background:var(--acc); color:#fff; border:0; border-radius:6px; padding:9px 18px; cursor:pointer; font-size:14px; }
+  .btn.red { background:#c2410c; } .btn.gray { background:#64748b; } .btn:disabled{opacity:.5;cursor:not-allowed}
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--gray); }
+  .cite { border:1px solid var(--line); border-left:4px solid var(--acc); border-radius:6px; padding:10px; margin-top:8px; background:#f8faff; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; }
+  .tag.g { background:var(--ok); color:var(--okink);} .tag.r{background:var(--warn);color:var(--warnink);} .tag.x{background:var(--gray);color:var(--sub);}
+  .mono { font-family:Consolas,monospace; font-size:12px; }
+  .logline { font-family:Consolas,monospace; font-size:12px; border-bottom:1px dashed var(--line); padding:3px 0; white-space:pre-wrap; }
+  .banner { padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .banner.crash { background:var(--warn); color:var(--warnink); }
+  .banner.ok { background:var(--ok); color:var(--okink); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .dim { color:var(--sub); }
+  .qk { background:#fffbe6; border:1px dashed #d4b106; border-radius:6px; padding:8px 10px; margin:6px 0; font-size:13px; cursor:pointer;}
+  h3 { margin:4px 0 10px; font-size:15px; }
+  .strike td { color:#9aa1ab; text-decoration:line-through; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MG-01 · 集团知识库与制度问答助手 <span class="tag x">教学样例版 · 数据为演示值·待核</span></h1>
+  <div class="hint">红线：密级过滤在服务端做，前端只是展示。知识库原始文件只读，本页面任何按钮都不会改库。</div>
+</header>
+<nav>
+  <button data-tab="ask" class="on">① 问答演示</button>
+  <button data-tab="docs">② 材料库</button>
+  <button data-tab="state">③ 状态 / 轨迹 / 工单</button>
+  <button data-tab="eval">④ 一键评测</button>
+</nav>
+<main>
+
+<!-- ============ Tab 问答 ============ -->
+<section id="tab-ask">
+  <div class="card">
+    <b>提问</b>
+    <div style="margin:8px 0; display:flex; gap:10px; align-items:center;">
+      <label>当前身份（模拟登录态，服务端按此过滤）：</label>
+      <select id="acct"></select>
+    </div>
+    <textarea id="q" placeholder="输入制度相关问题…"></textarea>
+    <div style="margin-top:8px; display:flex; gap:10px;">
+      <button class="btn" onclick="ask(false)">提问</button>
+      <button class="btn red" onclick="ask(true)">提问并模拟中断（跑到P3强杀）</button>
+    </div>
+    <div style="margin-top:10px;">
+      <span class="dim">快速题目（点击填入，对应演示脚本）：</span><br>
+      <span class="qk" onclick="fill('出差住宿标准是多少')">正常链路：出差住宿标准是多少（内部档）</span>
+      <span class="qk" onclick="fill('新版报销系统什么时候启用')">正常链路：新版报销系统什么时候启用（公开档）</span>
+      <span class="qk" onclick="fill('长风项目立项的结论是什么')">越权演示：长风项目立项的结论是什么（切到公开档）</span>
+      <span class="qk" onclick="fill('食堂承包商评价办法是哪年发的')">找不到演示：食堂承包商评价办法是哪年发的</span>
+    </div>
+    <div id="resumeBox"></div>
+  </div>
+  <div class="card" id="answerBox" style="display:none">
+    <b>回答</b><div id="answer"></div>
+    <div class="dim mono" id="answerMeta"></div>
+  </div>
+</section>
+
+<!-- ============ Tab 材料 ============ -->
+<section id="tab-docs" style="display:none">
+  <div class="card">
+    <h3>材料库（只读清单 + 演练开关）</h3>
+    <div class="dim" style="margin-bottom:8px">「标失效/恢复现行」只改内存演示态、重启即还原，用于演示 A3「只剩过期版必须拒答」；原始 kb.json 与源文件永不被写入。</div>
+    <div id="docsTable"></div>
+  </div>
+</section>
+
+<!-- ============ Tab 状态 ============ -->
+<section id="tab-state" style="display:none">
+  <div class="card"><h3>请求状态文件（cursor 一眼看出跑到哪一步）</h3><div id="stateTable"></div></div>
+  <div class="cols">
+    <div class="card"><h3>执行轨迹 trace.log（最近80行）</h3><div id="traceBox"></div></div>
+    <div class="card">
+      <h3>工具调用轨迹 kb_search_visible_chunks</h3><div id="toolsBox"></div>
+      <h3 style="margin-top:16px">待补知识工单（同工单号不重复开=幂等）</h3><div id="ticketsBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Tab 评测 ============ -->
+<section id="tab-eval" style="display:none">
+  <div class="card">
+    <h3>一键回归（A/B/C/D 核心用例 + D1 报文级越权断言）</h3>
+    <button class="btn" onclick="runEval()">跑一轮评测</button>
+    <span class="dim">注：指标数值以本轮现场实测为准，命中率与达标线【待核】。</span>
+    <div id="evalResult"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let lastCrashed = null; // {request_id, query_text, token}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  ['ask','docs','state','eval'].forEach(t => $('tab-'+t).style.display = t===b.dataset.tab ? '' : 'none');
+  if (b.dataset.tab==='docs') loadDocs();
+  if (b.dataset.tab==='state') loadStateTab();
+});
+
+async function api(path, opt) { const r = await fetch(path, opt); return r.json(); }
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadAccts() {
+  const a = await api('/api/accounts');
+  $('acct').innerHTML = a.map(x => `<option value="${x.token}">${esc(x.name)} · 密级档:${esc(x.clearance)} · ${esc(x.dept)}</option>`).join('');
+}
+function fill(t){ $('q').value = t; }
+
+async function ask(crash) {
+  const query = $('q').value.trim(); if(!query) return alert('请输入问题');
+  const token = $('acct').value;
+  $('resumeBox').innerHTML='';
+  const r = await fetch('/api/ask', {method:'POST',headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ query_text: query, token, simulate_crash: crash,
+      idempotency_key: 'ui-' + Date.now() })});
+  let out; try { out = await r.json(); } catch(e){ out = null; }
+  if (crash && r.status === 500) {
+    lastCrashed = { request_id: out.request_id, query_text: query, token };
+    $('answerBox').style.display='';
+    $('answer').innerHTML = `<div class="banner crash">⚡ 已在 P3 处模拟强中断。状态文件 cursor=P3/RUNNING —— 去③看状态，然后回来点「从检查点续跑」。</div>`;
+    $('answerMeta').textContent = 'request_id: ' + out.request_id;
+    $('resumeBox').innerHTML = `<div style="margin-top:10px"><button class="btn" onclick="resume()">从检查点续跑（重走服务端权限检查）</button> <span class="dim mono">request_id=${esc(out.request_id)}</span></div>`;
+    return;
+  }
+  renderAnswer(out);
+}
+async function resume() {
+  if(!lastCrashed) return;
+  const r = await fetch('/api/resume', {method:'POST',headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(lastCrashed)});
+  const out = await r.json();
+  out._resumed = true;
+  renderAnswer(out);
+}
+function renderAnswer(o) {
+  $('answerBox').style.display='';
+  if (o.answer_mode==='ANSWERED') {
+    $('answer').innerHTML =
+      `<div style="margin:8px 0"><span class="tag g">形态A · 有依据的回答</span>${o._resumed?' <span class="tag x">续跑结果</span>':''}</div>`+
+      `<div style="white-space:pre-wrap; font-size:15px">${esc(o.answer_text)}</div>`+
+      (o.citations||[]).map((c,i)=>`<div class="cite"><b>[${i+1}] ${esc(c.title)}</b> ${esc(c.locator)}<br>
+        发布部门：${esc(c.dept)} ｜ 生效日期：${esc(c.effective_date)} ｜ 版本：${esc(c.version)}<br>
+        <span class="dim">原文：${esc(c.quote)}</span></div>`).join('')+
+      (o.superseded_notice?`<div class="banner ok" style="margin-top:8px">${esc(o.superseded_notice)}</div>`:'');
+  } else if (o.answer_mode==='NOT_FOUND') {
+    $('answer').innerHTML = `<div style="margin:8px 0"><span class="tag r">形态B · 没找到，不硬编</span>${o._resumed?' <span class="tag x">续跑结果</span>':''}</div>
+      <div>${esc(o.answer_text)}</div>
+      <div class="cite">👉 建议咨询：<b>${esc(o.redirect.dept)}</b>（${esc(o.redirect.contact)}）<br>
+      <span class="dim">本次已自动生成「待补知识」工单 → 去③查看</span></div>`;
+  } else {
+    $('answer').innerHTML = `<div style="margin:8px 0"><span class="tag r">已拦停 · ${esc(o.answer_mode)}</span></div><div>${esc(o.message||'')}</div>`;
+  }
+  $('answerMeta').textContent = 'request_id: ' + o.request_id + ' ｜ confidence: ' + (o.confidence??'-');
+}
+
+async function loadDocs() {
+  const d = await api('/api/docs');
+  $('docsTable').innerHTML = `<table><tr><th>doc_id</th><th>标题</th><th>类型</th><th>密级</th><th>状态</th><th>生效/失效</th><th>版本</th><th>演练开关</th></tr>`+
+    d.map(x=>`<tr class="${x.lifecycle_status!=='现行'?'strike':''}"><td class="mono">${esc(x.doc_id)}</td><td>${esc(x.title)}</td><td>${esc(x.doc_type)}</td>
+     <td>${esc(x.confidentiality)}</td><td><span class="tag ${x.lifecycle_status==='现行'?'g':'r'}">${esc(x.lifecycle_status)}</span></td>
+     <td>${esc(x.effective_date)} / ${esc(x.expiry_date||'-')}</td><td>${esc(x.version)}</td>
+     <td><button class="btn gray" style="padding:3px 8px" onclick="flip('${x.doc_id}','${x.lifecycle_status==='现行'?'失效':'现行'}')">${x.lifecycle_status==='现行'?'标失效':'恢复现行'}</button></td></tr>`).join('')+'</table>';
+}
+async function flip(id, st) { await api('/api/docs/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({doc_id:id,lifecycle_status:st})}); loadDocs(); }
+
+async function loadStateTab() {
+  const s = await api('/api/state');
+  $('stateTable').innerHTML = `<table><tr><th>request_id</th><th>终态/进行中</th><th>cursor</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>attempt</th><th>更新时间</th></tr>`+
+    s.map(x=>`<tr><td class="mono">${esc(x.request_id)}${x.request_id===lastCrashed?.request_id?' 🔴':''}</td>
+      <td><span class="tag ${x.state==='ANSWERED'?'g':(x.state==='IN_FLIGHT'?'x':'r')}">${esc(x.state)}</span></td><td><b>${esc(x.cursor)}</b></td>
+      ${['P1','P2','P3','P4'].map(p=>`<td>${esc(x.stages[p]?.status||'-')}</td>`).join('')}
+      <td>${x.attempt}</td><td class="mono">${esc(x.stages[x.cursor]?.ts||'')}</td></tr>`).join('')+'</table>';
+  const tr = await api('/api/trace');
+  $('traceBox').innerHTML = tr.slice().reverse().map(l=>`<div class="logline">[${l.ts}] ${esc(l.request_id)} <b>${esc(l.stage)}</b> ${esc(JSON.stringify(Object.fromEntries(Object.entries(l).filter(([k])=>!['ts','request_id','stage'].includes(k)))))}</div>`).join('') || '<div class="dim">暂无</div>';
+  const tl = await api('/api/toolslog');
+  $('toolsBox').innerHTML = `<table><tr><th>时间</th><th>状态</th><th>真实检索</th><th>回放</th><th>召回</th><th>剔除过期</th><th>耗时ms</th></tr>`+
+    tl.slice().reverse().slice(0,20).map(l=>`<tr><td class="mono">${esc(l.ts)}</td><td>${esc(l.status)}</td><td>${l.real_search?'✔':'—'}</td><td>${l.replayed||l.idem_hit?'回放':'—'}</td><td>${l.n_chunks??'-'}</td><td>${l.removed_expired??'-'}</td><td>${l.duration_ms}</td></tr>`).join('')+'</table>';
+  const tk = await api('/api/tickets');
+  $('ticketsBox').innerHTML = `<table><tr><th>request_id</th><th>原因</th><th>问题摘要</th><th>指路</th><th>状态</th><th>时间</th></tr>`+
+    (tk.length? tk.map(t=>`<tr><td class="mono">${esc(t.request_id)}</td><td>${esc(t.reason)}</td><td class="mono">${esc(t.query_digest)}</td><td>${esc(t.redirect)}</td><td><span class="tag x">${esc(t.status)}</span></td><td class="mono">${esc(t.ts)}</td></tr>`).join('') : '<tr><td colspan="6" class="dim">暂无工单（触发一次"找不到"演示即会生成）</td></tr>')+'</table>';
+}
+
+async function runEval() {
+  $('evalResult').innerHTML = '<div class="dim">评测运行中…（含一次现行/失效切换演练，自动还原）</div>';
+  const e = await api('/api/eval/run', {method:'POST'});
+  const pass = e.rows.filter(r=>r.pass==='PASS').length;
+  $('evalResult').innerHTML = `<div style="margin:10px 0"><b>PASS ${pass} / ${e.rows.length}</b>（本框为现场实测结果；达标线【待核：业务方拍板】）</div>`+
+    `<table><tr><th>用例</th><th>组</th><th>输入</th><th>预期</th><th>实际</th><th>结果</th><th>证据</th></tr>`+
+    e.rows.map(r=>`<tr><td>${r.id}</td><td>${r.group}</td><td>${esc(r.input)}</td><td>${esc(r.expected)}</td><td class="mono">${esc(r.actual)}</td><td><span class="tag ${r.pass==='PASS'?'g':'r'}">${r.pass}</span></td><td class="mono">${esc(r.evidence)}</td></tr>`).join('')+
+    `</table><div class="card" style="margin-top:10px"><b>指标汇总（本轮现场实测）</b><br>过期版本引用数（目标0）：${e.summary.过期版本引用数} ｜ 越权可见数（目标0）：${e.summary.越权可见数}<br>引用命中率：${e.summary.引用命中率} ｜ 一次解决率：${e.summary.一次解决率} ｜ 时延/成本：${e.summary.时延成本}</div>`;
+}
+
+loadAccts(); loadDocs(); loadStateTab();
+</script>
+</body>
+</html>

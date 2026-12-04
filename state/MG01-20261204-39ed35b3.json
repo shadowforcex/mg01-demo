@@ -1,0 +1,36 @@
+{
+  "request_id": "MG01-20261204-39ed35b3",
+  "query_digest": "a707c0b8",
+  "visible_scope_hash": null,
+  "state": "ABORTED",
+  "cursor": "P4",
+  "stages": {
+    "P1": {
+      "status": "FAILED",
+      "ts": "2026-12-04 14:54:08",
+      "checkpoint": "cp-49bbeb58",
+      "items": [
+        "auth:AUTH_INVALID"
+      ]
+    },
+    "P2": {
+      "status": "PENDING"
+    },
+    "P3": {
+      "status": "PENDING"
+    },
+    "P4": {
+      "status": "DONE",
+      "ts": "2026-12-04 14:54:08",
+      "checkpoint": "cp-e9c221d1",
+      "items": [
+        "mode:ABORTED"
+      ]
+    }
+  },
+  "attempt": 1,
+  "last_error": "AUTH_INVALID",
+  "result_ref": "state/MG01-20261204-39ed35b3.json",
+  "idem_key": "eval-b3",
+  "_t0": 1796367248204
+}

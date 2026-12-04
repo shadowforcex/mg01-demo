@@ -1,0 +1,30 @@
+{
+  "status": "OK",
+  "chunks": [
+    {
+      "doc_id": "LC-2026-0003",
+      "title": "印章使用审批流程",
+      "locator": "步骤1",
+      "text": "用章申请需在OA系统提交，由申请部门负责人审批后转办公室用章管理员。",
+      "effective_date": "2026-02-01",
+      "version": "V2.0",
+      "lifecycle_status": "现行",
+      "dept": "办公室",
+      "score": 0.5
+    },
+    {
+      "doc_id": "LC-2026-0003",
+      "title": "印章使用审批流程",
+      "locator": "步骤2",
+      "text": "合同类用章金额超过50万元的，需追加分管领导审批环节。",
+      "effective_date": "2026-02-01",
+      "version": "V2.0",
+      "lifecycle_status": "现行",
+      "dept": "办公室",
+      "score": 0.5
+    }
+  ],
+  "visible_scope_hash": "705f1b66",
+  "request_id": "MG01-20261204-693e2f8e",
+  "adjusted": false
+}

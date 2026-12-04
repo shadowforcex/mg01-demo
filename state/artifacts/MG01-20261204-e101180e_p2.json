@@ -1,0 +1,30 @@
+{
+  "status": "OK",
+  "chunks": [
+    {
+      "doc_id": "TZ-2026-0107",
+      "title": "关于启用新版报销系统的通知",
+      "locator": "正文 第一段",
+      "text": "新版报销系统自2026年3月1日起正式启用，旧系统同步停用，历史单据可在旧系统只读查询。",
+      "effective_date": "2026-03-01",
+      "version": "第1次发布",
+      "lifecycle_status": "现行",
+      "dept": "数字化及协同创新部",
+      "score": 0.545
+    },
+    {
+      "doc_id": "TZ-2026-0107",
+      "title": "关于启用新版报销系统的通知",
+      "locator": "正文 第二段",
+      "text": "各部门需在2026年2月20日前完成报销人信息核对，问题联系数字化及协同创新部系统管理员。",
+      "effective_date": "2026-03-01",
+      "version": "第1次发布",
+      "lifecycle_status": "现行",
+      "dept": "数字化及协同创新部",
+      "score": 0.545
+    }
+  ],
+  "visible_scope_hash": "eacd8fff",
+  "request_id": "MG01-20261204-e101180e",
+  "adjusted": false
+}
